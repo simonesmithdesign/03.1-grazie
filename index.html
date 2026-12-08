@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grazie — Sea Point, Cape Town</title>
+  <meta name="description" content="Grazie. Neighbourhood deli, speciality grocer, everyday essentials, gourmet goods, coffee, sandos and everything you didn't know you needed. 19 Kloof Road, Sea Point, Cape Town.">
+  <meta name="theme-color" content="#2f378c">
+  <link rel="preload" href="fonts/AkzidenzGrotesk-BoldExtended.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fallback for DIN Condensed on devices that don't have it installed -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261208">
+</head>
+<body>
+
+  <!-- 1. HERO — the whole sentence plays as kinetic type over the photos,
+       then settles into the Figma layout -->
+  <header class="hero" id="top">
+    <div class="hero-photo" aria-hidden="true"></div>
+
+    <h1 class="sr-only">Neighbourhood deli, speciality grocer, everyday essentials, gourmet goods, coffee, sandos &amp; everything you didn't know you needed.</h1>
+    <div class="k-grid" id="kGrid" aria-hidden="true"></div>
+    <div class="k-stage" id="kStage" aria-hidden="true"></div>
+
+    <span class="stamp" id="stamp">
+      <img src="assets/wax-stamp.webp" alt="" width="420" height="392">
+    </span>
+
+    <img class="address" src="assets/address.svg" alt="Sea Point, Cape Town — 19 Kloof Road" width="258" height="49">
+  </header>
+
+  <!-- 3. FOOTER / SIGN-UP -->
+  <footer class="footer">
+    <img class="logo reveal" src="assets/logo.svg" alt="Grazie" width="71" height="37">
+
+    <div class="contact reveal">
+      <a class="phone" href="tel:000000000">T. 000 000 000</a>
+      <p class="coords">
+        33°55'08.0"S 18°23'14.8"E<br>
+        19 KLOOF ROAD, SEA POINT, CAPE TOWN
+      </p>
+      <a class="insta" href="https://www.instagram.com/" target="_blank" rel="noopener">INSTAGRAM</a>
+    </div>
+
+    <p class="curious reveal">A LITTLE CURIOUS? WE LIKE THAT.</p>
+
+    <form class="signup reveal" id="signup" novalidate>
+      <label class="sr-only" for="email">Email address</label>
+      <input id="email" name="email" type="email" placeholder="EMAIL ADDRESS" autocomplete="email" required>
+      <button type="submit">SUBMIT</button>
+      <p class="signup-msg" id="signupMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <img class="signoff reveal" src="assets/its-a-pleasure.svg" alt="It's a pleasure" width="116" height="33">
+  </footer>
+
+  <script src="script.js?v=20261208"></script>
+</body>
+</html>

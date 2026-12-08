@@ -1,0 +1,263 @@
+/* GRAZIE — coming soon · OPTION 3 (full sentence as kinetic type in the hero)
+   Built from Figma frame "Landing Page 11 (option 3)" (1440px wide).
+   Desktop/tablet scale from the 1440 design with --u (1 design px).
+   Phones (<=700px) get their own layout. */
+
+@font-face {
+  font-family: "Akzidenz Extended";
+  src: url("fonts/AkzidenzGrotesk-BoldExtended.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --u: calc(100vw / 1440);
+  --blue: #2f378c;
+  --cream: #eddace;
+  --red-deep: #821718;
+  --red: #c8342f;
+  --display: "Akzidenz Extended", "Archivo Black", "Arial Black", sans-serif;
+  --din: "DIN Condensed", "DINCondensed-Bold", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--blue);
+  color: var(--cream);
+  font-family: var(--din);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; }
+a { color: inherit; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- SCROLL STRUCTURE ----------
+   The hero keeps the Figma board's proportions (966px tall at 1440 wide),
+   so on most screens it runs a little taller than the window. It is never
+   shorter than the screen. It scrolls up normally; the blue footer sits
+   underneath it and is revealed as the hero slides away. */
+.hero {
+  position: relative; z-index: 2;
+  height: max(100vh, calc(966 * var(--u)));
+  height: max(100svh, calc(966 * var(--u)));
+  box-shadow: 0 30px 60px rgba(0, 0, 0, calc(.45 * var(--lift, 1)));
+}
+.footer { position: sticky; bottom: 0; z-index: 1; }
+
+/* ---------- 1. HERO ---------- */
+.hero {
+  overflow: hidden;
+  background: #111;
+}
+.hero-photo {
+  position: absolute; inset: 0;
+  background: url("assets/hero-garden.webp") center / cover no-repeat;
+  animation: panelIn 1.4s var(--ease-out) both;
+}
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .4); }
+
+/* Kinetic type layer (Figma: Akzidenz 80px / 74px leading, top -21px) */
+.hero {
+  --kf: calc(80 * var(--u));
+  --klh: calc(78 * var(--u));
+  --ktop: calc(-21 * var(--u));
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--kf);
+  line-height: var(--klh);
+}
+.k-grid, .k-stage { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.k-row, .k-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: var(--klh);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.k-row { color: var(--red); }
+.k-split { position: absolute; left: 0; right: 0; overflow: hidden; color: var(--red); }
+.k-split > span { position: absolute; top: 0; white-space: pre; padding: .3em .2em; margin: -.3em -.2em; }
+.k-row > span { display: block; width: max-content; white-space: pre; }
+/* Safari fix: the letters (especially commas) draw a little outside their own
+   box. Safari only clears the box when text moves or is removed, so those edges
+   were left behind as red 'dots'. Padding makes each line's box big enough to
+   hold every bit of its letters, and the negative margin keeps it in place. */
+.k-row > span, .k-line > span { padding: .3em .2em; margin: -.3em -.2em; }
+/* Each text layer repaints as a whole when lines are added or removed */
+.k-grid, .k-stage { will-change: transform; isolation: isolate; }
+.k-line { text-align: center; color: #f8e6da; }
+.k-line.is-echo { color: var(--red); }
+.k-line > span { display: block; }
+
+/* Wax seal: positioned by script on "SANDOS" when the sentence settles,
+   spins with scroll */
+.stamp {
+  position: absolute;
+  z-index: 2;
+  width: calc(137.46 * var(--u));
+  left: 0; top: 0;
+  transform: translate(-50%, -50%) rotate(var(--spin, 0deg));
+  will-change: transform;
+  pointer-events: none;
+}
+.stamp img { width: 100%; height: auto; opacity: 0; transform: rotate(-5.04deg); }
+
+.address {
+  position: absolute;
+  z-index: 1;
+  width: calc(257.81 * var(--u));
+  height: auto;
+  left: calc(50% + 2.91 * var(--u));
+  bottom: calc(64.4 * var(--u));
+  transform: translateX(-50%);
+}
+/* Hidden while the type is moving; the script pops it in once the full sentence has landed */
+.js .address { opacity: 0; }
+
+@keyframes panelIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lineUp { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes fadeUp { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- 3. FOOTER (559px tall in Figma) ---------- */
+.footer {
+  background: var(--blue);
+  padding: 156px 20px 142.6px;   /* board 116/102.6, plus 40px breathing room top and bottom */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-weight: 600;
+}
+.logo { width: 132.18px; height: auto; position: relative; left: .1px; }   /* enlarged per client */
+
+/* Address centred; phone ends 140px left of centre, Instagram ends 195px right of centre */
+.contact {
+  position: relative;
+  left: .5px;
+  margin-top: 46.2px;
+  font-size: 12.978px;
+  letter-spacing: .6489px;
+}
+.phone, .insta {
+  position: absolute;
+  top: 12.2px;
+  white-space: nowrap;
+  text-underline-offset: 2px;
+}
+.phone { right: calc(50% + 140.5px); }
+.insta { right: calc(50% - 194.5px); }
+.coords {
+  margin: 0;
+  font-size: 17.844px;
+  line-height: 20px;
+  letter-spacing: .8922px;
+  white-space: nowrap;
+}
+.phone:hover, .insta:hover { opacity: .7; }
+
+.curious {
+  margin: 23px 0 0;
+  position: relative; left: .5px;
+  font-size: 17.844px;
+  letter-spacing: .8922px;
+}
+
+.signup {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 314px;
+  max-width: 100%;
+  margin-top: 44.7px;
+  border-bottom: 0.82px solid rgba(237, 218, 206, .5);   /* Figma: cream line at 50% */
+}
+.signup input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 6px 0 4px;
+  color: var(--cream);
+  font: inherit;
+  font-size: 12.978px;
+  letter-spacing: .4px;
+  border-radius: 0;
+}
+.signup input::placeholder { color: rgba(237, 218, 206, .5); }
+.signup input:focus { outline: none; }
+.signup:focus-within { border-bottom-color: #fff; }
+.signup button {
+  background: none;
+  border: 0;
+  padding: 6px 0 4px 12px;
+  color: var(--cream);
+  font: inherit;
+  font-size: 12.978px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.signup button:hover { opacity: .7; }
+.signup button:focus-visible, .phone:focus-visible, .insta:focus-visible {
+  outline: 1px solid var(--cream); outline-offset: 3px;
+}
+.signup-msg {
+  position: absolute;
+  left: 0; right: 0; top: calc(100% + 10px);
+  margin: 0;
+  font-size: 12.978px;
+  letter-spacing: .6px;
+}
+.signup.is-done input, .signup.is-done button { visibility: hidden; }
+.signup.is-done { border-bottom-color: transparent; }
+.signup.is-done .signup-msg { top: 4px; font-size: 15px; }
+
+.signoff { width: 116px; height: auto; margin-top: 37.5px; }
+
+/* Footer pieces rise in when scrolled into view */
+.js .reveal { opacity: 0; translate: 0 16px; transition: opacity .9s var(--ease-out), translate .9s var(--ease-out); }
+.js .reveal.is-in { opacity: 1; translate: 0 0; }
+.reveal:nth-child(2) { transition-delay: .08s; }
+.reveal:nth-child(3) { transition-delay: .16s; }
+.reveal:nth-child(4) { transition-delay: .24s; }
+.reveal:nth-child(5) { transition-delay: .32s; }
+
+/* ---------- PHONES ---------- */
+@media (max-width: 700px) {
+  .hero-photo { background-image: url("assets/hero-garden-1000.webp"); background-position: 42% 50%; }
+
+  .hero { --kf: 5.8vw; --klh: 5.9vw; --ktop: 4vw; }
+  .stamp { width: 12vw; }
+  .address { width: min(72vw, 300px); left: 50%; bottom: 9%; }
+
+
+  .contact { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 340px; row-gap: 22px; left: 0; }
+  .phone, .insta { position: static; }
+  .coords { grid-column: 1 / -1; grid-row: 1; margin: 0; white-space: normal; }
+  .logo, .coords, .curious, .signup, .signoff { left: 0; }
+  .footer { padding: 120px 20px 112px; }
+  .logo { width: 110px; }
+  .contact { margin-top: 36px; }
+  .phone { justify-self: center; margin: 0; }
+  .insta { justify-self: center; margin: 0; }
+  .curious { margin-top: 36px; }
+  .signup { width: 100%; max-width: 314px; }
+  .signup input, .signup button { font-size: 16px; } /* stops iOS zooming into the field */
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; translate: 0 0; }
+  .stamp img { opacity: 1; }
+  .js .address { opacity: 1; }
+
+}
